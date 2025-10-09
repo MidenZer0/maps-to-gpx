@@ -1,216 +1,230 @@
-# Maps to GPX Converter
+# 🗺️ Maps to GPX Converter
 
-A local-only web application that converts Google Maps bicycling routes to downloadable GPX files. Built with Next.js 15, React 19, **Tailwind CSS v4** (CSS-only configuration), and shadcn/ui.
+Convert Google Maps routes (any travel mode) to downloadable GPX files for your GPS device or fitness tracker.
 
-## Features
+## ✨ Features
 
-- ✨ Convert Google Maps bicycling routes to GPX format
-- 🚴 Specifically optimized for bicycling routes
-- 📊 Built-in API usage tracking with visual indicators
-- ⚠️ Usage warnings to stay within Google Maps free tier
-- 🎨 Clean, minimalist UI with shadcn/ui components
-- 🔒 Runs entirely on your local machine
-- 📱 Responsive design with dark mode support
+- 🚴 **All Travel Modes**: Bicycling, driving, walking, and transit routes
+- 🔒 **Privacy-First**: Your API key stays in your browser (localStorage)
+- 📱 **PWA Support**: Install on your phone like a native app
+- 📊 **Usage Tracking**: Monitor your Google Maps API usage (10,000 free requests/month)
+- ⚡ **Fast & Simple**: Copy URL → Paste → Download GPX
+- 🎨 **Modern UI**: Built with Next.js 15, React 19, and Tailwind CSS v4
 
-## Tech Stack
+## 🚀 Quick Start
 
-- **Framework**: Next.js 15.5.4 (App Router)
-- **React**: 19.2.0
-- **Styling**: Tailwind CSS v4.1.14 (CSS-only configuration with @theme directive)
-- **UI Components**: shadcn/ui
-- **Language**: TypeScript 5.9
-- **Package Manager**: pnpm
-- **API**: Google Maps Directions API
+### For Users (No Installation!)
 
-## Prerequisites
+**Just visit the live app:** [maps-to-gpx.vercel.app](#) *(coming soon)*
 
-- Node.js 18+ installed
-- pnpm installed (`npm install -g pnpm`)
-- Google Maps API key with Directions API enabled
+1. Get your free Google Maps API key (see below)
+2. Enter it once in the app (saved in your browser)
+3. Paste any Google Maps route URL
+4. Download your GPX file!
 
-## Getting Started
+### For Developers (Self-hosting)
 
-### 1. Install Dependencies
+```bash
+# Clone the repository
+git clone https://github.com/MidenZer0/maps-to-gpx.git
+cd maps-to-gpx
+
+# Install dependencies
+pnpm install
+
+# Run the development server
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000)
+
+## 🔑 Getting a Google Maps API Key
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/google/maps-apis)
+2. Create a new project (or select existing)
+3. Enable **Directions API**
+4. Create an API key
+5. **Important**: Set up API key restrictions (see [Security Best Practices](#security-best-practices))
+
+**Free Tier:** 10,000 requests/month free!
+
+## 🔒 Security Best Practices
+
+### Protect Your API Key
+
+After creating your API key, **always set restrictions** in Google Cloud Console:
+
+#### Application Restrictions
+- **HTTP referrers (websites)**
+- Add your domain: `your-domain.vercel.app/*` or `localhost:3000/*` for development
+
+#### API Restrictions
+- **Restrict key to specific APIs**
+- Only enable: **Directions API**
+
+#### Additional Protection
+- Set **quota limits** (e.g., 100 requests/day)
+- Monitor usage regularly
+
+**Why these restrictions matter:**
+- Even if someone gets your key, they can only use it on your approved domains
+- They can't use it for other Google services
+- Rate limits prevent abuse
+
+## 📦 Tech Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) with App Router
+- **UI**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (CSS-first configuration)
+- **Components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Deployment**: [Vercel](https://vercel.com)
+
+## 🏗️ Project Structure
+
+```
+maps-to-gpx/
+├── app/
+│   ├── api/convert/          # API route for GPX conversion
+│   ├── globals.css           # Tailwind CSS v4 configuration
+│   ├── layout.tsx            # Root layout with PWA metadata
+│   └── page.tsx              # Home page
+├── components/
+│   ├── converter-form.tsx    # Main form component
+│   ├── pwa-install-prompt.tsx # PWA install prompt
+│   └── ui/                   # shadcn/ui components
+├── lib/
+│   ├── gpx-generator.ts      # GPX file generation
+│   ├── maps-parser.ts        # Google Maps URL parser
+│   └── usage-tracker.ts      # API usage tracking
+├── public/
+│   ├── manifest.json         # PWA manifest
+│   ├── sw.js                 # Service worker
+│   └── icon.svg              # App icon
+└── package.json
+```
+
+## 🔧 Development
+
+### Install Dependencies
 
 ```bash
 pnpm install
 ```
 
-### 2. Configure Google Maps API Key
-
-1. Get your API key from [Google Cloud Console](https://console.cloud.google.com/google/maps-apis)
-2. Enable the **Directions API** for your project
-3. Update `.env.local` with your API key:
-
-```env
-GOOGLE_MAPS_API_KEY=your_actual_api_key_here
-NEXT_PUBLIC_USAGE_WARNING_THRESHOLD=150
-```
-
-### 3. Run the Development Server
+### Run Development Server
 
 ```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### 4. Build for Production (Optional)
+### Build for Production
 
 ```bash
 pnpm build
+```
+
+### Start Production Server
+
+```bash
 pnpm start
 ```
 
-## Usage
+## 📱 Progressive Web App (PWA)
 
-1. Go to [Google Maps](https://www.google.com/maps) and create a bicycling route
-2. Copy the URL (should look like `https://www.google.com/maps/dir/?api=1&origin=Paris&destination=Lyon&travelmode=bicycling`)
-3. Paste the URL into the input field in the app
-4. Click "Convert to GPX"
-5. Download your GPX file
+The app can be installed on your device:
 
-### Supported URL Formats
+**Desktop:**
+- Chrome/Edge: Click the install icon in the address bar
+- Or use the in-app install prompt
 
-- `https://www.google.com/maps/dir/?api=1&origin=Paris&destination=Lyon&travelmode=bicycling`
-- `https://www.google.com/maps/dir/Paris/Lyon` (with `travelmode=bicycling` parameter)
+**iPhone/iPad:**
+1. Open in Safari
+2. Tap the Share button
+3. Select "Add to Home Screen"
 
-## API Usage & Costs
+**Android:**
+- Tap the install prompt that appears
+- Or use Chrome's "Install app" menu option
 
-- **Google Maps Directions API**: $5 per 1000 requests
-- **Free tier**: $200/month credit (≈40,000 requests)
-- **Default warning threshold**: $150/month (≈30,000 requests)
+## 🌍 Deployment
 
-The app includes a built-in usage tracker that stores request counts in your browser's localStorage and displays warnings when approaching the threshold.
+### Deploy to Vercel (Recommended)
 
-## Project Structure
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/MidenZer0/maps-to-gpx)
 
-```
-├── app/
-│   ├── api/
-│   │   └── convert/
-│   │       └── route.ts          # API endpoint for conversion
-│   ├── globals.css               # Tailwind v4 with @theme directive
-│   ├── layout.tsx                # Root layout
-│   └── page.tsx                  # Home page
-├── components/
-│   ├── ui/                       # shadcn/ui components
-│   │   ├── alert.tsx
-│   │   ├── button.tsx
-│   │   ├── card.tsx
-│   │   └── input.tsx
-│   └── converter-form.tsx        # Main conversion form
-├── lib/
-│   ├── gpx-generator.ts          # GPX file generation logic
-│   ├── maps-parser.ts            # Google Maps URL parser
-│   ├── usage-tracker.ts          # API usage tracking
-│   └── utils.ts                  # Utility functions
-├── .env.local                    # Environment variables (update this!)
-├── next.config.js                # Next.js configuration
-├── package.json                  # Dependencies
-├── postcss.config.mjs            # PostCSS config for Tailwind v4
-└── tsconfig.json                 # TypeScript configuration
-```
+1. Click the button above
+2. Connect your GitHub account
+3. Deploy!
 
-## Tailwind CSS v4 Implementation
+### Deploy Elsewhere
 
-This project uses **Tailwind CSS v4** with a **CSS-only configuration** approach:
+The app is a standard Next.js application and can be deployed to:
+- Netlify
+- Railway
+- Your own server with Node.js
 
-### Key Features
+## 🤝 Contributing
 
-- ✅ **No `tailwind.config.ts` file** - Everything is configured in CSS
-- ✅ **@theme directive** - Theme variables defined directly in `globals.css`
-- ✅ **Native CSS variables** - All theme values available as CSS custom properties
-- ✅ **@import "tailwindcss"** - Single import instead of multiple @tailwind directives
-- ✅ **5x faster builds** - Improved performance over v3
-- ✅ **Built-in dark mode** - Using @media (prefers-color-scheme: dark)
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-### Configuration in `app/globals.css`
+### Development Guidelines
 
-```css
-@import "tailwindcss";
+1. Fork the repository
+2. Create your feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'Add amazing feature'`
+4. Push to the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
 
-@theme {
-  /* Colors */
-  --color-background: 0 0% 100%;
-  --color-foreground: 222.2 84% 4.9%;
-  --color-primary: 222.2 47.4% 11.2%;
-  /* ... more theme variables ... */
+## 📝 License
 
-  /* Border Radius */
-  --radius: 0.5rem;
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-  /* Dark mode */
-  @media (prefers-color-scheme: dark) {
-    --color-background: 222.2 84% 4.9%;
-    --color-foreground: 210 40% 98%;
-    /* ... dark mode overrides ... */
-  }
-}
-```
+## 💡 Use Cases
 
-### Using Theme Variables in Components
+- 🚴 **Cyclists**: Export bike routes to Garmin, Wahoo, or Strava
+- 🏃 **Runners**: Plan running routes and export to fitness watches
+- 🥾 **Hikers**: Create hiking trails for GPS devices
+- 🚗 **Travelers**: Save road trip routes offline
+- 📍 **Anyone**: Backup Google Maps routes as GPX files
 
-Components reference CSS variables directly:
+## ❓ FAQ
 
-```tsx
-className="bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
-```
+### How much does this cost?
 
-### Browser Support
+**Free!** Google provides 10,000 Directions API requests per month for free. At typical usage, this is plenty for personal use.
 
-Tailwind CSS v4 targets modern browsers:
-- Safari 16.4+
-- Chrome 111+
-- Firefox 128+
+### Where is my API key stored?
 
-## Google Maps Integration
+Your API key is stored in your browser's localStorage. It never leaves your device and is never sent to our servers. We don't collect any data.
 
-The app:
+### Can I use this for commercial purposes?
 
-1. Parses the Google Maps URL to extract origin, destination, and waypoints
-2. Calls the Google Directions API with `mode=bicycling`
-3. Decodes the polyline using `@googlemaps/polyline-codec`
-4. Generates a GPX file with track points
-5. Returns the GPX for download
+Yes, the code is MIT licensed. However, check Google Maps API terms of service for your use case and consider their pricing beyond the free tier.
 
-## Usage Tracking
+### What formats are supported?
 
-- Stores request counts in browser localStorage
-- Estimates cost at $0.005 per request
-- Shows visual progress bar
-- Warns at 80% of threshold (default $150)
+Currently only GPX format. GPX is widely supported by:
+- Garmin devices
+- Wahoo devices
+- Strava
+- Komoot
+- Most GPS devices and fitness apps
 
-## Troubleshooting
+### Does this work offline?
 
-### "API key not found" error
+The app can be installed as a PWA and works offline for the interface, but you need an internet connection to fetch routes from Google Maps API.
 
-Make sure you've updated `.env.local` with your `GOOGLE_MAPS_API_KEY`.
-
-### "OVER_QUERY_LIMIT" error
-
-You've exceeded your API quota. Check your usage in Google Cloud Console.
-
-### Invalid URL error
-
-Ensure your URL:
-- Is from Google Maps
-- Contains origin and destination
-- Uses `travelmode=bicycling`
-
-### Styles not loading
-
-1. Ensure you're using Tailwind CSS v4 (`pnpm list tailwindcss`)
-2. Check that `postcss.config.mjs` uses `@tailwindcss/postcss`
-3. Verify `globals.css` uses `@import "tailwindcss"`
-
-## License
-
-This project is for personal use only. Not for public deployment.
-
-## Acknowledgments
+## 🙏 Acknowledgments
 
 - Built with [Next.js](https://nextjs.org/)
 - UI components from [shadcn/ui](https://ui.shadcn.com/)
-- Styled with [Tailwind CSS v4](https://tailwindcss.com/)
 - Powered by [Google Maps Directions API](https://developers.google.com/maps/documentation/directions)
+
+## 📧 Contact
+
+Have questions or suggestions? Open an issue on GitHub!
+
+---
+
+**Made with ❤️ for cyclists, runners, and outdoor enthusiasts**
