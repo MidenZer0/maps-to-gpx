@@ -3,12 +3,14 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const alertVariants = cva(
-  'relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4',
+  'relative w-full rounded-xl border-0 p-4 shadow-sm [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4',
   {
     variants: {
       variant: {
-        default: 'bg-[var(--color-background)] text-[var(--color-foreground)]',
-        destructive: 'border-[var(--color-destructive)] text-[var(--color-destructive)] [&>svg]:text-[var(--color-destructive)]',
+        default: 'bg-blue-50 text-[var(--color-secondary)] border-l-4 border-l-[var(--color-secondary)]',
+        destructive: 'bg-red-50 text-[var(--color-destructive)] border-l-4 border-l-[var(--color-destructive)] [&>svg]:text-[var(--color-destructive)]',
+        success: 'bg-emerald-50 text-[var(--color-success)] border-l-4 border-l-[var(--color-success)] [&>svg]:text-[var(--color-success)]',
+        warning: 'bg-orange-50 text-[var(--color-accent)] border-l-4 border-l-[var(--color-accent)] [&>svg]:text-[var(--color-accent)]',
       },
     },
     defaultVariants: {
