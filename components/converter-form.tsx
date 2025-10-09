@@ -124,10 +124,13 @@ export function ConverterForm() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleConvert} className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Google Maps API Key</label>
+          <form onSubmit={handleConvert} className="space-y-6">
+            <div className="space-y-2.5">
+              <label htmlFor="api-key" className="text-sm font-medium text-[var(--color-foreground)]">
+                Google Maps API Key
+              </label>
               <Input
+                id="api-key"
                 type="password"
                 placeholder="Enter your Google Maps API Key"
                 value={apiKey}
@@ -136,28 +139,40 @@ export function ConverterForm() {
                 required
                 className="w-full"
               />
-              <p className="text-xs text-[var(--color-muted-foreground)]">
-                Get your free API key at <a href="https://console.cloud.google.com/google/maps-apis" target="_blank" rel="noopener noreferrer" className="underline">Google Cloud Console</a> (10,000 free requests/month)
+              <p className="text-sm text-[var(--color-muted-foreground)] leading-relaxed">
+                Get your free API key at{' '}
+                <a
+                  href="https://console.cloud.google.com/google/maps-apis"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--color-brand)] underline hover:text-[var(--color-brand)]/80 transition-colors"
+                >
+                  Google Cloud Console
+                </a>
+                {' '}(10,000 free requests/month)
               </p>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Google Maps URL</label>
+            <div className="space-y-2.5">
+              <label htmlFor="maps-url" className="text-sm font-medium text-[var(--color-foreground)]">
+                Google Maps URL
+              </label>
               <Input
+                id="maps-url"
                 type="url"
-                placeholder="https://www.google.com/maps/dir/?api=1&origin=Paris&destination=Lyon&travelmode=bicycling"
+                placeholder="https://www.google.com/maps/dir/?api=1&origin=Paris&destination=Lyon"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 disabled={isLoading}
                 required
                 className="w-full"
               />
-              <p className="text-xs text-[var(--color-muted-foreground)]">
+              <p className="text-sm text-[var(--color-muted-foreground)] leading-relaxed">
                 Just copy and paste the URL from Google Maps - any travel mode works!
               </p>
             </div>
 
-            <Button type="submit" disabled={isLoading || !url || !apiKey} className="w-full">
+            <Button type="submit" disabled={isLoading || !url || !apiKey} className="w-full" size="lg">
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -178,21 +193,27 @@ export function ConverterForm() {
           )}
 
           {result && (
-            <div className="mt-4 space-y-4">
-              <Alert>
+            <div className="mt-6 space-y-4">
+              <Alert variant="success">
                 <Download className="h-4 w-4" />
                 <AlertTitle>Conversion Successful!</AlertTitle>
                 <AlertDescription>
-                  Route: {result.metadata.origin} → {result.metadata.destination}
-                  <br />
-                  Distance: {result.metadata.distance} • Duration: {result.metadata.duration}
-                  <br />
-                  Points: {result.metadata.pointsCount}
+                  <div className="space-y-1 mt-2">
+                    <p className="font-medium text-[var(--color-success)]">
+                      {result.metadata.origin} → {result.metadata.destination}
+                    </p>
+                    <p className="text-sm">
+                      Distance: {result.metadata.distance} • Duration: {result.metadata.duration}
+                    </p>
+                    <p className="text-sm">
+                      {result.metadata.pointsCount} GPS points
+                    </p>
+                  </div>
                 </AlertDescription>
               </Alert>
 
-              <Button onClick={handleDownload} className="w-full">
-                <Download className="mr-2 h-4 w-4" />
+              <Button onClick={handleDownload} className="w-full" size="lg">
+                <Download className="mr-2 h-5 h-5" />
                 Download GPX File
               </Button>
             </div>
